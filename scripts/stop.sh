@@ -24,3 +24,4 @@ stop_one() {
 
 stop_one "backend" "$RUN_DIR/backend.pid"
 stop_one "frontend" "$RUN_DIR/frontend.pid"
+stop_one "streamlit" "$RUN_DIR/streamlit.pid"

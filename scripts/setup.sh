@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# First-time setup: creates the backend venv and installs dependencies.
+# First-time setup: creates the backend and Streamlit venvs and installs dependencies.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,5 +16,12 @@ echo "Creating virtualenv at backend/venv using $("$PYTHON_BIN" --version)..."
 echo "Installing backend dependencies..."
 "$ROOT_DIR/backend/venv/bin/pip" install -q --upgrade pip
 "$ROOT_DIR/backend/venv/bin/pip" install -q -r "$ROOT_DIR/backend/requirements.txt"
+
+echo "Creating virtualenv at streamlit_app/venv..."
+"$PYTHON_BIN" -m venv "$ROOT_DIR/streamlit_app/venv"
+
+echo "Installing Streamlit app dependencies..."
+"$ROOT_DIR/streamlit_app/venv/bin/pip" install -q --upgrade pip
+"$ROOT_DIR/streamlit_app/venv/bin/pip" install -q -r "$ROOT_DIR/streamlit_app/requirements.txt"
 
 echo "Setup complete. Run scripts/start.sh to launch the app."

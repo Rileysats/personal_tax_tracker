@@ -7,6 +7,7 @@ RUN_DIR="$ROOT_DIR/.run"
 
 BACKEND_PORT="${BACKEND_PORT:-8000}"
 FRONTEND_PORT="${FRONTEND_PORT:-5500}"
+STREAMLIT_PORT="${STREAMLIT_PORT:-8501}"
 
 check() {
   local name="$1" pid_file="$2" url="$3"
@@ -17,5 +18,6 @@ check() {
   fi
 }
 
-check "Backend " "$RUN_DIR/backend.pid" "http://localhost:$BACKEND_PORT"
-check "Frontend" "$RUN_DIR/frontend.pid" "http://localhost:$FRONTEND_PORT"
+check "Backend  " "$RUN_DIR/backend.pid" "http://localhost:$BACKEND_PORT"
+check "Frontend " "$RUN_DIR/frontend.pid" "http://localhost:$FRONTEND_PORT"
+check "Streamlit" "$RUN_DIR/streamlit.pid" "http://localhost:$STREAMLIT_PORT"
