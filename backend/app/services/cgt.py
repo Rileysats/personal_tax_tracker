@@ -106,13 +106,25 @@ def compute_capital_gain_events(db: Session) -> list[CapitalGainEvent]:
     return events
 
 
+def validate_asset_transactions(
+    asset: Asset,
+    exclude_id: int | None = None,
+    replacement: Transaction | None = None,
+) -> None:
+    """Raise ValueError if the asset's transaction history is not FIFO-consistent
+    once `exclude_id` is removed (used for delete/move-off) and/or `replacement`
+    (a not-yet-persisted or in-memory-edited transaction) is added (used for
+    create/edit). Both are optional so this covers create, edit, and delete.
+    """
+    txns = [t for t in asset.transactions if t.id != exclude_id]
+    if replacement is not None:
+        txns.append(replacement)
+    ordered = sorted(txns, key=lambda t: (t.date, t.id if t.id is not None else math.inf))
+    _simulate_fifo(asset.ticker, ordered)
+
+
 def validate_sell_has_sufficient_lots(asset: Asset, candidate: Transaction) -> None:
     """Raise ValueError if `candidate` (a not-yet-persisted SELL) would overdraw the
     FIFO queue once merged with the asset's existing transactions.
     """
-    existing = list(asset.transactions)
-    combined = sorted(
-        existing + [candidate],
-        key=lambda t: (t.date, t.id if t.id is not None else math.inf),
-    )
-    _simulate_fifo(asset.ticker, combined)
+    validate_asset_transactions(asset, replacement=candidate)

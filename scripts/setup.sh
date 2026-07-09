@@ -17,11 +17,11 @@ echo "Installing backend dependencies..."
 "$ROOT_DIR/backend/venv/bin/pip" install -q --upgrade pip
 "$ROOT_DIR/backend/venv/bin/pip" install -q -r "$ROOT_DIR/backend/requirements.txt"
 
-echo "Creating virtualenv at streamlit_app/venv..."
-"$PYTHON_BIN" -m venv "$ROOT_DIR/streamlit_app/venv"
+echo "Creating virtualenv at frontend/venv..."
+"$PYTHON_BIN" -m venv "$ROOT_DIR/frontend/venv"
 
 echo "Installing Streamlit app dependencies..."
-"$ROOT_DIR/streamlit_app/venv/bin/pip" install -q --upgrade pip
-"$ROOT_DIR/streamlit_app/venv/bin/pip" install -q -r "$ROOT_DIR/streamlit_app/requirements.txt"
+"$ROOT_DIR/frontend/venv/bin/pip" install -q --upgrade pip
+"$ROOT_DIR/frontend/venv/bin/pip" install -q -r "$ROOT_DIR/frontend/requirements.txt"
 
 echo "Setup complete. Run scripts/start.sh to launch the app."

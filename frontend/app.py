@@ -42,6 +42,12 @@ def api_post_file(path, file):
     return resp.json()
 
 
+def api_delete(path):
+    resp = requests.delete(f"{API_BASE}{path}", timeout=15)
+    if not resp.ok:
+        raise RuntimeError(_error_detail(resp))
+
+
 def fx_rate_widget(key_prefix):
     auto = st.checkbox("Auto-fetch FX rate to AUD", value=True, key=f"{key_prefix}_auto")
     if auto:
@@ -83,11 +89,23 @@ with tab_txns:
     if txns:
         df = pd.DataFrame(txns)
         df["ticker"] = df["asset_id"].map(lambda i: asset_by_id.get(i, {}).get("ticker", f"#{i}"))
-        st.dataframe(
-            df[["date", "ticker", "type", "quantity", "unit_price", "currency", "fx_rate_to_aud"]],
+        display_df = df[["id", "date", "ticker", "type", "quantity", "unit_price", "currency", "fx_rate_to_aud"]]
+        event = st.dataframe(
+            display_df,
             use_container_width=True,
             hide_index=True,
+            on_select="rerun",
+            selection_mode="single-row",
         )
+        selected_rows = event.selection.rows
+        if selected_rows:
+            selected_id = int(display_df.iloc[selected_rows[0]]["id"])
+            if st.button(f"Delete selected transaction (#{selected_id})"):
+                try:
+                    api_delete(f"/transactions/{selected_id}")
+                    st.rerun()
+                except Exception as exc:
+                    st.error(str(exc))
     else:
         st.info("No transactions yet.")
 

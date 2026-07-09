@@ -9,7 +9,6 @@ RUN_DIR="$ROOT_DIR/.run"
 mkdir -p "$RUN_DIR"
 
 BACKEND_PORT="${BACKEND_PORT:-8000}"
-FRONTEND_PORT="${FRONTEND_PORT:-5500}"
 STREAMLIT_PORT="${STREAMLIT_PORT:-8501}"
 
 is_running() {
@@ -32,24 +31,14 @@ else
   cd "$ROOT_DIR"
 fi
 
-if is_running "$RUN_DIR/frontend.pid"; then
-  echo "Frontend already running (PID $(cat "$RUN_DIR/frontend.pid"))"
-else
-  echo "Starting frontend on port $FRONTEND_PORT..."
-  cd "$ROOT_DIR/frontend"
-  nohup python3 -m http.server "$FRONTEND_PORT" \
-    > "$RUN_DIR/frontend.log" 2>&1 &
-  echo $! > "$RUN_DIR/frontend.pid"
-  cd "$ROOT_DIR"
-fi
 
-if [ ! -x "$ROOT_DIR/streamlit_app/venv/bin/streamlit" ]; then
+if [ ! -x "$ROOT_DIR/frontend/venv/bin/streamlit" ]; then
   echo "Streamlit venv not found. Run scripts/setup.sh first." >&2
 elif is_running "$RUN_DIR/streamlit.pid"; then
   echo "Streamlit already running (PID $(cat "$RUN_DIR/streamlit.pid"))"
 else
   echo "Starting Streamlit UI on port $STREAMLIT_PORT..."
-  cd "$ROOT_DIR/streamlit_app"
+  cd "$ROOT_DIR/frontend"
   API_BASE_URL="http://localhost:$BACKEND_PORT" nohup ./venv/bin/streamlit run app.py \
     --server.port "$STREAMLIT_PORT" --server.headless true \
     > "$RUN_DIR/streamlit.log" 2>&1 &
@@ -60,5 +49,4 @@ fi
 sleep 1
 echo
 echo "Backend:   http://localhost:$BACKEND_PORT  (API docs at /docs, logs: .run/backend.log)"
-echo "Frontend:  http://localhost:$FRONTEND_PORT  (logs: .run/frontend.log)"
 echo "Streamlit: http://localhost:$STREAMLIT_PORT  (logs: .run/streamlit.log)"

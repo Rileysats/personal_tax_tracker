@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Asset, Transaction, TransactionType
 from app.schemas import TransactionCreate, TransactionOut
-from app.services.cgt import validate_sell_has_sufficient_lots
+from app.services.cgt import validate_asset_transactions, validate_sell_has_sufficient_lots
 from app.services.fx import FxRateUnavailable, get_fx_rate_to_aud
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
@@ -48,3 +48,18 @@ def create_transaction(payload: TransactionCreate, db: Session = Depends(get_db)
     db.commit()
     db.refresh(txn)
     return txn
+
+
+@router.delete("/{transaction_id}", status_code=204)
+def delete_transaction(transaction_id: int, db: Session = Depends(get_db)) -> None:
+    txn = db.get(Transaction, transaction_id)
+    if not txn:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+
+    try:
+        validate_asset_transactions(txn.asset, exclude_id=txn.id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    db.delete(txn)
+    db.commit()
