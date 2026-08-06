@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
-from app.routers import assets, imports, income, reports, transactions
+from app.routers import assets, income, reports, transactions
 
 Base.metadata.create_all(bind=engine)
 
@@ -20,7 +20,6 @@ app.add_middleware(
 app.include_router(assets.router)
 app.include_router(transactions.router)
 app.include_router(income.router)
-app.include_router(imports.router)
 app.include_router(reports.router)
 
 
