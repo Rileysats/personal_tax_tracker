@@ -477,7 +477,6 @@ def setup_sidebar():
         - **Transactions** - Track buy/sell transactions
         - **Income** - Record dividends, interest, and salary
         - **Deductions** - Log tax deductions
-        - **CSV Import** - Bulk import from files
         - **Reports** - View tax summaries
         """)
 
@@ -511,8 +510,8 @@ render_section_divider()
 setup_sidebar()
 
 # Create main tabs
-tab_assets, tab_txns, tab_income, tab_deductions, tab_import, tab_reports = st.tabs(
-    ["📊 Assets", "💼 Transactions", "💵 Income", "🏷️ Deductions", "📥 CSV Import", "📈 Reports"]
+tab_assets, tab_txns, tab_income, tab_deductions, tab_reports = st.tabs(
+    ["📊 Assets", "💼 Transactions", "💵 Income", "🏷️ Deductions", "📈 Reports"]
 )
 
 # ========== ASSETS TAB ==========
@@ -883,71 +882,6 @@ with tab_deductions:
                     st.rerun()
                 except Exception as exc:
                     show_error(str(exc))
-
-# ========== CSV IMPORT TAB ==========
-with tab_import:
-    st.markdown("### Bulk Import from CSV")
-
-    st.markdown("""
-    **Import Format Guide:**
-
-    Select the type of data you want to import and provide a CSV file with the correct format.
-    """)
-
-    col1, col2 = st.columns([2, 1])
-
-    with col1:
-        kind = st.selectbox(
-            "Import Type",
-            options=["transactions", "dividends", "interest", "salary"],
-            format_func=lambda x: {
-                "transactions": "💼 Transactions",
-                "dividends": "💎 Dividends",
-                "interest": "📈 Interest",
-                "salary": "💵 Salary"
-            }.get(x, x)
-        )
-
-    # Show format for selected type
-    format_info = {
-        "transactions": "ticker, name, currency, type, date, quantity, unit_price, fx_rate_to_aud (optional)",
-        "dividends": "source, date, amount, currency, franking_credit, fx_rate_to_aud (optional)",
-        "interest": "source, date, amount, currency, fx_rate_to_aud (optional)",
-        "salary": "source, date, amount, currency, fx_rate_to_aud (optional)"
-    }
-
-    with st.expander("📋 View CSV Format", expanded=True):
-        st.markdown(f"""
-        **Required columns for {kind}:**
-        ```
-        {format_info[kind]}
-        ```
-
-        **Example:**
-        ```
-        AAPL,Apple Inc,USD,BUY,2025-01-15,10,150.50,0.65
-        MSFT,Microsoft,USD,BUY,2025-01-20,5,380.00,0.65
-        ```
-        """)
-
-    render_section_divider()
-
-    st.markdown("### Upload File")
-    uploaded = st.file_uploader("Select CSV file", type=["csv"], label_visibility="collapsed")
-
-    col1, col2, col3 = st.columns([1, 3, 1])
-
-    with col1:
-        if st.button("📤 Import", use_container_width=True):
-            if uploaded is not None:
-                with st.spinner("Processing import..."):
-                    try:
-                        result = api_post_file(f"/import/{kind}", uploaded)
-                        show_success(f"Successfully imported {result['imported']} row(s)!")
-                    except Exception as exc:
-                        show_error(str(exc))
-            else:
-                show_warning("Please select a file to import")
 
 # ========== REPORTS TAB ==========
 with tab_reports:
