@@ -126,7 +126,6 @@ def setup_sidebar():
         - **Transactions** - Track buy/sell transactions
         - **Income** - Record dividends, interest, and salary
         - **Deductions** - Log tax deductions
-        - **CSV Import** - Bulk import from files
         - **Reports** - View tax summaries
         """)
 
