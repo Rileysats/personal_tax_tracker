@@ -11,7 +11,7 @@ API_BASE = os.environ.get("API_BASE_URL", "http://localhost:8000")
 st.set_page_config(
     page_title="Personal Tax Tracker",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
     menu_items={
         "About": "Personal Tax Tracker - Modern financial management tool"
     }
@@ -331,13 +331,21 @@ def apply_custom_styling():
 
     /* Dark mode support */
     @media (prefers-color-scheme: dark) {
+        /* Typography */
         h1, h2, h3 {
             color: #f1f5f9;
         }
 
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        /* Form containers */
         .form-container {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border-color: #334155;
+            color: #e2e8f0;
         }
 
         .form-container:hover {
@@ -345,13 +353,156 @@ def apply_custom_styling():
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
+        .form-section-title {
+            color: #f1f5f9;
+            border-bottom-color: #334155;
+        }
+
+        /* Input fields */
+        [data-testid="textInputRootElement"] input,
+        [data-testid="numberInputRootElement"] input,
+        [data-testid="selectRootElement"] select,
+        [data-testid="dateInputRootElement"] input {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="textInputRootElement"] input:focus,
+        [data-testid="numberInputRootElement"] input:focus,
+        [data-testid="selectRootElement"] select:focus,
+        [data-testid="dateInputRootElement"] input:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        }
+
+        /* Buttons */
+        button[kind="secondary"] {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        button[kind="secondary"]:hover {
+            background: #334155 !important;
+            border-color: #475569 !important;
+        }
+
+        /* Metric containers */
+        [data-testid="metric-container"] {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+
+        [data-testid="metric-container"]:hover {
+            border-color: #475569;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-testid="metric-container"] > div > label {
+            color: #94a3b8;
+        }
+
+        [data-testid="metric-container"] > div > div {
+            color: #6366f1;
+        }
+
+        /* Dataframes */
+        [data-testid="dataFrameContainer"] {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        [data-testid="dataframe"] thead {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom-color: #334155;
+        }
+
+        [data-testid="dataframe"] thead th {
+            color: #cbd5e1;
+        }
+
+        [data-testid="dataframe"] tbody td {
+            color: #e2e8f0;
+            border-bottom-color: #1e293b;
+        }
+
+        [data-testid="dataframe"] tbody tr:hover {
+            background-color: #0f172a;
+        }
+
+        /* Tabs */
+        [data-testid="stTabButtonContainer"] {
+            border-bottom-color: #334155;
+        }
+
+        [data-testid="stTabButtonContainer"] button {
+            color: #94a3b8;
+        }
+
+        [data-testid="stTabButtonContainer"] button:hover {
+            color: #6366f1;
+            border-bottom-color: #6366f1;
+        }
+
+        [data-testid="stTabButtonContainer"] button[aria-selected="true"] {
+            color: #6366f1;
+            border-bottom-color: #6366f1;
+        }
+
+        /* Alerts */
         [data-testid="stAlert"] {
             border-radius: 12px !important;
         }
 
-        [data-testid="dataFrameContainer"] {
-            background: #1e293b;
-            border-color: #334155;
+        [data-testid="stAlert"][kind="success"] {
+            background-color: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #d1fae5 !important;
+        }
+
+        [data-testid="stAlert"][kind="error"] {
+            background-color: #7f1d1d !important;
+            border-color: #f87171 !important;
+            color: #fee2e2 !important;
+        }
+
+        [data-testid="stAlert"][kind="warning"] {
+            background-color: #78350f !important;
+            border-color: #fbbf24 !important;
+            color: #fef3c7 !important;
+        }
+
+        [data-testid="stAlert"][kind="info"] {
+            background-color: #082f49 !important;
+            border-color: #38bdf8 !important;
+            color: #cffafe !important;
+        }
+
+        /* Sidebar */
+        [data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right-color: #334155;
+        }
+
+        .sidebar-header {
+            color: #f1f5f9;
+        }
+
+        .sidebar-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent);
+        }
+
+        /* Section divider */
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent);
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            border-left-color: #6366f1;
         }
     }
     </style>
@@ -458,41 +609,6 @@ def render_section_divider():
     st.markdown('<div class="section-divider"></div>', unsafe_allow_html=True)
 
 
-# ========== SIDEBAR SETUP ==========
-def setup_sidebar():
-    """Setup and render the sidebar"""
-    with st.sidebar:
-        st.markdown(
-            '<div class="sidebar-header">💰 Tax Tracker</div>',
-            unsafe_allow_html=True
-        )
-        st.markdown('<div class="sidebar-divider"></div>', unsafe_allow_html=True)
-
-        st.markdown("""
-        **Navigation**
-
-        Use the tabs at the top to navigate between sections:
-
-        - **Assets** - Manage your investment assets
-        - **Transactions** - Track buy/sell transactions
-        - **Income** - Record dividends, interest, and salary
-        - **Deductions** - Log tax deductions
-        - **Reports** - View tax summaries
-        """)
-
-        st.markdown('<div class="sidebar-divider"></div>', unsafe_allow_html=True)
-
-        st.markdown("""
-        **Tips**
-
-        💡 Use the checkbox in forms to auto-fetch FX rates
-
-        💡 Financial year format: YYYY-YYYY (e.g., 2025-2026)
-
-        💡 Select rows in tables to delete them
-        """)
-
-
 # ========== MAIN APP ==========
 apply_custom_styling()
 
@@ -505,9 +621,6 @@ st.markdown(
 )
 
 render_section_divider()
-
-# Setup sidebar
-setup_sidebar()
 
 # Create main tabs
 tab_assets, tab_txns, tab_income, tab_deductions, tab_reports = st.tabs(
