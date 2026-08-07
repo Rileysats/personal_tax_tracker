@@ -11,7 +11,7 @@ API_BASE = os.environ.get("API_BASE_URL", "http://localhost:8000")
 st.set_page_config(
     page_title="Personal Tax Tracker",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
     menu_items={
         "About": "Personal Tax Tracker - Modern financial management tool"
     }
@@ -20,11 +20,18 @@ st.set_page_config(
 # ========== CUSTOM CSS & STYLING ==========
 def apply_custom_styling():
     """Apply modern custom CSS styling to the entire app"""
+    dark_mode = st.session_state.get("dark_mode", False)
+
     st.markdown("""
     <style>
     /* ===== GLOBAL STYLES ===== */
     * {
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body, .stApp {
+        background-color: #ffffff;
+        color: #0f172a;
     }
 
     /* Main container padding and background */
@@ -33,7 +40,14 @@ def apply_custom_styling():
     }
 
     [data-testid="stMainBlockContainer"] {
-        padding-top: 2rem;
+        padding-top: 1rem;
+    }
+
+    /* Button styling improvements */
+    button[kind="primary"],
+    button[kind="secondary"] {
+        font-size: 0.95rem !important;
+        min-height: 40px !important;
     }
 
     /* ===== TYPOGRAPHY & HEADERS ===== */
@@ -329,15 +343,108 @@ def apply_custom_styling():
         margin: 2rem 0;
     }
 
+    /* ===== CHECKBOXES & RADIO BUTTONS ===== */
+    [data-testid="stCheckbox"] label,
+    [data-testid="stRadio"] label {
+        font-size: 0.95rem;
+        color: #334155;
+    }
+
+    /* ===== SELECTBOX ===== */
+    [data-testid="stSelectbox"] > div > div {
+        background-color: white !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    [data-testid="stSelectbox"] input {
+        color: #0f172a !important;
+    }
+
+    [data-testid="stSelectbox"] [data-testid="selectRootElement"] {
+        background-color: white !important;
+    }
+
+    /* ===== TEXTAREA ===== */
+    [data-testid="stTextArea"] textarea {
+        background-color: white !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 0.75rem !important;
+        font-size: 0.95rem;
+    }
+
+    [data-testid="stTextArea"] textarea:focus {
+        border-color: #4f46e5 !important;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+    }
+
+    /* ===== INPUT LABELS & HELP TEXT ===== */
+    [data-testid="stTextInput"] label,
+    [data-testid="stNumberInput"] label,
+    [data-testid="stDateInput"] label,
+    [data-testid="stSelectbox"] label,
+    [data-testid="stCheckbox"] label,
+    [data-testid="stRadio"] label,
+    .stLabel > label {
+        color: #1e293b !important;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    /* ===== EXPANDABLE CONTAINERS ===== */
+    [data-testid="stExpander"] {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    [data-testid="stExpander"] button {
+        color: #334155 !important;
+    }
+
+    /* ===== CODE BLOCKS ===== */
+    [data-testid="stCodeBlock"] {
+        background-color: #f8fafc !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    pre {
+        background-color: #f8fafc !important;
+        color: #1e293b !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    /* ===== SPINNERS & PROGRESS ===== */
+    [data-testid="stSpinner"] {
+        color: #4f46e5 !important;
+    }
+
+    /* ===== DIVIDERS ===== */
+    [data-testid="stHorizontalBlock"] hr,
+    hr {
+        border-color: #e2e8f0 !important;
+    }
+
     /* Dark mode support */
     @media (prefers-color-scheme: dark) {
+        /* Typography */
         h1, h2, h3 {
             color: #f1f5f9;
         }
 
+        body, .stApp {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        /* Form containers */
         .form-container {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border-color: #334155;
+            color: #e2e8f0;
         }
 
         .form-container:hover {
@@ -345,17 +452,471 @@ def apply_custom_styling():
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
-        [data-testid="stAlert"] {
-            border-radius: 12px !important;
+        .form-section-title {
+            color: #f1f5f9;
+            border-bottom-color: #334155;
         }
 
+        /* Input fields */
+        [data-testid="textInputRootElement"] input,
+        [data-testid="numberInputRootElement"] input,
+        [data-testid="selectRootElement"] select,
+        [data-testid="dateInputRootElement"] input {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="textInputRootElement"] input::placeholder,
+        [data-testid="numberInputRootElement"] input::placeholder,
+        [data-testid="dateInputRootElement"] input::placeholder {
+            color: #64748b !important;
+        }
+
+        [data-testid="textInputRootElement"] input:focus,
+        [data-testid="numberInputRootElement"] input:focus,
+        [data-testid="selectRootElement"] select:focus,
+        [data-testid="dateInputRootElement"] input:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        }
+
+        /* Checkboxes & Radio Buttons */
+        [data-testid="stCheckbox"] label,
+        [data-testid="stRadio"] label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Selectbox */
+        [data-testid="stSelectbox"] > div > div {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stSelectbox"] input {
+            color: #e2e8f0 !important;
+        }
+
+        /* Textarea */
+        [data-testid="stTextArea"] textarea {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stTextArea"] textarea::placeholder {
+            color: #64748b !important;
+        }
+
+        [data-testid="stTextArea"] textarea:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        }
+
+        /* Input labels */
+        [data-testid="stTextInput"] label,
+        [data-testid="stNumberInput"] label,
+        [data-testid="stDateInput"] label,
+        [data-testid="stSelectbox"] label,
+        [data-testid="stCheckbox"] label,
+        [data-testid="stRadio"] label,
+        .stLabel > label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Expandable containers */
+        [data-testid="stExpander"] {
+            border-color: #334155;
+        }
+
+        [data-testid="stExpander"] button {
+            color: #e2e8f0 !important;
+        }
+
+        /* Code blocks */
+        [data-testid="stCodeBlock"] {
+            background-color: #1e293b !important;
+            border-color: #334155;
+        }
+
+        pre {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155;
+        }
+
+        /* Buttons */
+        button[kind="secondary"] {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        button[kind="secondary"]:hover {
+            background: #334155 !important;
+            border-color: #475569 !important;
+        }
+
+        /* Metric containers */
+        [data-testid="metric-container"] {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+
+        [data-testid="metric-container"]:hover {
+            border-color: #475569;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-testid="metric-container"] > div > label {
+            color: #94a3b8;
+        }
+
+        [data-testid="metric-container"] > div > div {
+            color: #6366f1;
+        }
+
+        /* Dataframes */
         [data-testid="dataFrameContainer"] {
             background: #1e293b;
             border-color: #334155;
         }
+
+        [data-testid="dataframe"] thead {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom-color: #334155;
+        }
+
+        [data-testid="dataframe"] thead th {
+            color: #cbd5e1;
+        }
+
+        [data-testid="dataframe"] tbody td {
+            color: #e2e8f0;
+            border-bottom-color: #1e293b;
+        }
+
+        [data-testid="dataframe"] tbody tr:hover {
+            background-color: #0f172a;
+        }
+
+        /* Tabs */
+        [data-testid="stTabButtonContainer"] {
+            border-bottom-color: #334155;
+        }
+
+        [data-testid="stTabButtonContainer"] button {
+            color: #94a3b8;
+        }
+
+        [data-testid="stTabButtonContainer"] button:hover {
+            color: #6366f1;
+            border-bottom-color: #6366f1;
+        }
+
+        [data-testid="stTabButtonContainer"] button[aria-selected="true"] {
+            color: #6366f1;
+            border-bottom-color: #6366f1;
+        }
+
+        /* Alerts */
+        [data-testid="stAlert"] {
+            border-radius: 12px !important;
+        }
+
+        [data-testid="stAlert"][kind="success"] {
+            background-color: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #d1fae5 !important;
+        }
+
+        [data-testid="stAlert"][kind="error"] {
+            background-color: #7f1d1d !important;
+            border-color: #f87171 !important;
+            color: #fee2e2 !important;
+        }
+
+        [data-testid="stAlert"][kind="warning"] {
+            background-color: #78350f !important;
+            border-color: #fbbf24 !important;
+            color: #fef3c7 !important;
+        }
+
+        [data-testid="stAlert"][kind="info"] {
+            background-color: #082f49 !important;
+            border-color: #38bdf8 !important;
+            color: #cffafe !important;
+        }
+
+        /* Sidebar */
+        [data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right-color: #334155;
+        }
+
+        .sidebar-header {
+            color: #f1f5f9;
+        }
+
+        .sidebar-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent);
+        }
+
+        /* Section divider */
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent);
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            border-left-color: #6366f1;
+        }
+
+        /* Horizontal dividers */
+        [data-testid="stHorizontalBlock"] hr,
+        hr {
+            border-color: #334155 !important;
+        }
+
+        /* Spinners */
+        [data-testid="stSpinner"] {
+            color: #6366f1 !important;
+        }
     }
     </style>
     """, unsafe_allow_html=True)
+
+    if dark_mode:
+        st.markdown("""
+        <style>
+        /* ===== DARK MODE OVERRIDES ===== */
+        body, .stApp, [data-testid="stAppViewContainer"] {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
+        }
+
+        /* Headers in dark mode */
+        h1 {
+            color: #f1f5f9 !important;
+        }
+
+        h2 {
+            color: #e2e8f0 !important;
+        }
+
+        h3 {
+            color: #cbd5e1 !important;
+        }
+
+        p, .stMarkdown {
+            color: #e2e8f0 !important;
+        }
+
+        /* Form containers */
+        .form-container {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+
+        .form-section-title {
+            color: #f1f5f9 !important;
+            border-bottom-color: #334155 !important;
+        }
+
+        /* Input fields */
+        [data-testid="stTextInput"] input,
+        [data-testid="stNumberInput"] input,
+        [data-testid="stDateInput"] input,
+        [data-testid="stTextArea"] textarea {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stTextInput"] input::placeholder,
+        [data-testid="stNumberInput"] input::placeholder,
+        [data-testid="stDateInput"] input::placeholder,
+        [data-testid="stTextArea"] textarea::placeholder {
+            color: #64748b !important;
+        }
+
+        [data-testid="stTextInput"] input:focus,
+        [data-testid="stNumberInput"] input:focus,
+        [data-testid="stDateInput"] input:focus,
+        [data-testid="stTextArea"] textarea:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        }
+
+        /* Selectbox */
+        [data-testid="stSelectbox"] > div > div {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stSelectbox"] input {
+            color: #f1f5f9 !important;
+        }
+
+        /* Checkboxes & Radio */
+        [data-testid="stCheckbox"] label,
+        [data-testid="stRadio"] label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Input labels */
+        [data-testid="stTextInput"] label,
+        [data-testid="stNumberInput"] label,
+        [data-testid="stDateInput"] label,
+        [data-testid="stSelectbox"] label,
+        .stLabel > label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Expandable containers */
+        [data-testid="stExpander"] {
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stExpander"] button {
+            color: #e2e8f0 !important;
+        }
+
+        /* Code blocks */
+        [data-testid="stCodeBlock"] {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        pre {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        /* Tabs */
+        [data-testid="stTabButtonContainer"] {
+            border-bottom-color: #334155 !important;
+        }
+
+        [data-testid="stTabButtonContainer"] button {
+            color: #94a3b8 !important;
+        }
+
+        [data-testid="stTabButtonContainer"] button:hover {
+            color: #6366f1 !important;
+            border-bottom-color: #6366f1 !important;
+        }
+
+        [data-testid="stTabButtonContainer"] button[aria-selected="true"] {
+            color: #6366f1 !important;
+            border-bottom-color: #6366f1 !important;
+        }
+
+        /* Metrics */
+        [data-testid="metric-container"] {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+
+        [data-testid="metric-container"] > div > label {
+            color: #94a3b8 !important;
+        }
+
+        [data-testid="metric-container"] > div > div {
+            color: #6366f1 !important;
+        }
+
+        /* Dataframes */
+        [data-testid="dataFrameContainer"] {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="dataframe"] thead {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+            border-bottom-color: #334155 !important;
+        }
+
+        [data-testid="dataframe"] thead th {
+            color: #cbd5e1 !important;
+        }
+
+        [data-testid="dataframe"] tbody td {
+            color: #e2e8f0 !important;
+            border-bottom-color: #1e293b !important;
+        }
+
+        [data-testid="dataframe"] tbody tr:hover {
+            background-color: #0f172a !important;
+        }
+
+        /* Alerts */
+        [data-testid="stAlert"] {
+            border-radius: 12px !important;
+        }
+
+        [data-testid="stAlert"][kind="success"] {
+            background-color: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #d1fae5 !important;
+        }
+
+        [data-testid="stAlert"][kind="error"] {
+            background-color: #7f1d1d !important;
+            border-color: #f87171 !important;
+            color: #fee2e2 !important;
+        }
+
+        [data-testid="stAlert"][kind="warning"] {
+            background-color: #78350f !important;
+            border-color: #fbbf24 !important;
+            color: #fef3c7 !important;
+        }
+
+        [data-testid="stAlert"][kind="info"] {
+            background-color: #082f49 !important;
+            border-color: #38bdf8 !important;
+            color: #cffafe !important;
+        }
+
+        /* Buttons */
+        button[kind="secondary"] {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        button[kind="secondary"]:hover {
+            background: #334155 !important;
+            border-color: #475569 !important;
+        }
+
+        /* Section dividers */
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent) !important;
+        }
+
+        .sidebar-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent) !important;
+        }
+
+        /* Horizontal dividers */
+        [data-testid="stHorizontalBlock"] hr,
+        hr {
+            border-color: #334155 !important;
+        }
+
+        /* Spinners */
+        [data-testid="stSpinner"] {
+            color: #6366f1 !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
 
 
 # ========== UTILITY FUNCTIONS & COMPONENTS ==========
@@ -458,46 +1019,25 @@ def render_section_divider():
     st.markdown('<div class="section-divider"></div>', unsafe_allow_html=True)
 
 
-# ========== SIDEBAR SETUP ==========
-def setup_sidebar():
-    """Setup and render the sidebar"""
-    with st.sidebar:
-        st.markdown(
-            '<div class="sidebar-header">💰 Tax Tracker</div>',
-            unsafe_allow_html=True
-        )
-        st.markdown('<div class="sidebar-divider"></div>', unsafe_allow_html=True)
-
-        st.markdown("""
-        **Navigation**
-
-        Use the tabs at the top to navigate between sections:
-
-        - **Assets** - Manage your investment assets
-        - **Transactions** - Track buy/sell transactions
-        - **Income** - Record dividends, interest, and salary
-        - **Deductions** - Log tax deductions
-        - **Reports** - View tax summaries
-        """)
-
-        st.markdown('<div class="sidebar-divider"></div>', unsafe_allow_html=True)
-
-        st.markdown("""
-        **Tips**
-
-        💡 Use the checkbox in forms to auto-fetch FX rates
-
-        💡 Financial year format: YYYY-YYYY (e.g., 2025-2026)
-
-        💡 Select rows in tables to delete them
-        """)
-
-
 # ========== MAIN APP ==========
+# Initialize dark mode preference in session state
+if "dark_mode" not in st.session_state:
+    st.session_state.dark_mode = False
+
 apply_custom_styling()
 
-# Header with description
-st.markdown("# Personal Tax Tracker")
+# Header with dark mode toggle
+col_title, col_toggle = st.columns([6, 1])
+with col_title:
+    st.markdown("# Personal Tax Tracker")
+with col_toggle:
+    # Spacer for alignment
+    st.write("")
+    # Dark mode toggle button with proper sizing
+    if st.button("🌙" if not st.session_state.dark_mode else "☀️", help="Toggle dark mode", key="dark_mode_btn", use_container_width=True):
+        st.session_state.dark_mode = not st.session_state.dark_mode
+        st.rerun()
+
 st.markdown(
     "Track your investments, income, and deductions for accurate tax reporting. "
     "All data is managed locally and securely.",
@@ -505,9 +1045,6 @@ st.markdown(
 )
 
 render_section_divider()
-
-# Setup sidebar
-setup_sidebar()
 
 # Create main tabs
 tab_assets, tab_txns, tab_income, tab_deductions, tab_reports = st.tabs(
