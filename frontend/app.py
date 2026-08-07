@@ -20,6 +20,8 @@ st.set_page_config(
 # ========== CUSTOM CSS & STYLING ==========
 def apply_custom_styling():
     """Apply modern custom CSS styling to the entire app"""
+    dark_mode = st.session_state.get("dark_mode", False)
+
     st.markdown("""
     <style>
     /* ===== GLOBAL STYLES ===== */
@@ -508,6 +510,136 @@ def apply_custom_styling():
     </style>
     """, unsafe_allow_html=True)
 
+    if dark_mode:
+        st.markdown("""
+        <style>
+        /* ===== DARK MODE OVERRIDES ===== */
+        body, [data-testid="stAppViewContainer"] {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        /* Headers in dark mode */
+        h1 {
+            color: #f1f5f9 !important;
+        }
+
+        h2 {
+            color: #e2e8f0 !important;
+        }
+
+        h3 {
+            color: #cbd5e1 !important;
+        }
+
+        /* Form containers */
+        .form-container {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+            border-color: #334155 !important;
+        }
+
+        /* Input fields */
+        [data-testid="stTextInput"] input,
+        [data-testid="stNumberInput"] input,
+        [data-testid="stDateInput"] input {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        /* Tabs */
+        [data-testid="stTabButtonContainer"] {
+            border-bottom-color: #334155 !important;
+        }
+
+        [data-testid="stTabButtonContainer"] button {
+            color: #94a3b8 !important;
+        }
+
+        [data-testid="stTabButtonContainer"] button:hover {
+            color: #6366f1 !important;
+            border-bottom-color: #6366f1 !important;
+        }
+
+        [data-testid="stTabButtonContainer"] button[aria-selected="true"] {
+            color: #6366f1 !important;
+            border-bottom-color: #6366f1 !important;
+        }
+
+        /* Metrics */
+        [data-testid="metric-container"] {
+            background: #1e293b !important;
+        }
+
+        [data-testid="metric-container"] > div > label {
+            color: #94a3b8 !important;
+        }
+
+        /* Dataframes */
+        [data-testid="dataFrameContainer"] {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="dataframe"] thead {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+            border-bottom-color: #334155 !important;
+        }
+
+        [data-testid="dataframe"] thead th {
+            color: #cbd5e1 !important;
+        }
+
+        [data-testid="dataframe"] tbody td {
+            color: #e2e8f0 !important;
+            border-bottom-color: #1e293b !important;
+        }
+
+        [data-testid="dataframe"] tbody tr:hover {
+            background-color: #0f172a !important;
+        }
+
+        /* Alerts */
+        [data-testid="stAlert"] {
+            border-radius: 12px !important;
+        }
+
+        [data-testid="stAlert"][kind="success"] {
+            background-color: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #d1fae5 !important;
+        }
+
+        [data-testid="stAlert"][kind="error"] {
+            background-color: #7f1d1d !important;
+            border-color: #f87171 !important;
+            color: #fee2e2 !important;
+        }
+
+        [data-testid="stAlert"][kind="warning"] {
+            background-color: #78350f !important;
+            border-color: #fbbf24 !important;
+            color: #fef3c7 !important;
+        }
+
+        [data-testid="stAlert"][kind="info"] {
+            background-color: #082f49 !important;
+            border-color: #38bdf8 !important;
+            color: #cffafe !important;
+        }
+
+        /* Section divider */
+        .section-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent) !important;
+        }
+
+        /* Main text */
+        .stMarkdown p {
+            color: #e2e8f0 !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
 
 # ========== UTILITY FUNCTIONS & COMPONENTS ==========
 
@@ -610,10 +742,21 @@ def render_section_divider():
 
 
 # ========== MAIN APP ==========
+# Initialize dark mode preference in session state
+if "dark_mode" not in st.session_state:
+    st.session_state.dark_mode = False
+
 apply_custom_styling()
 
-# Header with description
-st.markdown("# Personal Tax Tracker")
+# Header with dark mode toggle
+header_col1, header_col2 = st.columns([1, 0.15])
+with header_col1:
+    st.markdown("# Personal Tax Tracker")
+with header_col2:
+    if st.button("🌙" if not st.session_state.dark_mode else "☀️", help="Toggle dark mode"):
+        st.session_state.dark_mode = not st.session_state.dark_mode
+        st.rerun()
+
 st.markdown(
     "Track your investments, income, and deductions for accurate tax reporting. "
     "All data is managed locally and securely.",
