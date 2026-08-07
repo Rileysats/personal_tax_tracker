@@ -29,13 +29,25 @@ def apply_custom_styling():
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
 
+    body, .stApp {
+        background-color: #ffffff;
+        color: #0f172a;
+    }
+
     /* Main container padding and background */
     .main {
         padding: 2rem 1rem;
     }
 
     [data-testid="stMainBlockContainer"] {
-        padding-top: 2rem;
+        padding-top: 1rem;
+    }
+
+    /* Button styling improvements */
+    button[kind="primary"],
+    button[kind="secondary"] {
+        font-size: 0.95rem !important;
+        min-height: 40px !important;
     }
 
     /* ===== TYPOGRAPHY & HEADERS ===== */
@@ -331,6 +343,91 @@ def apply_custom_styling():
         margin: 2rem 0;
     }
 
+    /* ===== CHECKBOXES & RADIO BUTTONS ===== */
+    [data-testid="stCheckbox"] label,
+    [data-testid="stRadio"] label {
+        font-size: 0.95rem;
+        color: #334155;
+    }
+
+    /* ===== SELECTBOX ===== */
+    [data-testid="stSelectbox"] > div > div {
+        background-color: white !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    [data-testid="stSelectbox"] input {
+        color: #0f172a !important;
+    }
+
+    [data-testid="stSelectbox"] [data-testid="selectRootElement"] {
+        background-color: white !important;
+    }
+
+    /* ===== TEXTAREA ===== */
+    [data-testid="stTextArea"] textarea {
+        background-color: white !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 0.75rem !important;
+        font-size: 0.95rem;
+    }
+
+    [data-testid="stTextArea"] textarea:focus {
+        border-color: #4f46e5 !important;
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+    }
+
+    /* ===== INPUT LABELS & HELP TEXT ===== */
+    [data-testid="stTextInput"] label,
+    [data-testid="stNumberInput"] label,
+    [data-testid="stDateInput"] label,
+    [data-testid="stSelectbox"] label,
+    [data-testid="stCheckbox"] label,
+    [data-testid="stRadio"] label,
+    .stLabel > label {
+        color: #1e293b !important;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    /* ===== EXPANDABLE CONTAINERS ===== */
+    [data-testid="stExpander"] {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    [data-testid="stExpander"] button {
+        color: #334155 !important;
+    }
+
+    /* ===== CODE BLOCKS ===== */
+    [data-testid="stCodeBlock"] {
+        background-color: #f8fafc !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    pre {
+        background-color: #f8fafc !important;
+        color: #1e293b !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    /* ===== SPINNERS & PROGRESS ===== */
+    [data-testid="stSpinner"] {
+        color: #4f46e5 !important;
+    }
+
+    /* ===== DIVIDERS ===== */
+    [data-testid="stHorizontalBlock"] hr,
+    hr {
+        border-color: #e2e8f0 !important;
+    }
+
     /* Dark mode support */
     @media (prefers-color-scheme: dark) {
         /* Typography */
@@ -338,7 +435,7 @@ def apply_custom_styling():
             color: #f1f5f9;
         }
 
-        body {
+        body, .stApp {
             background-color: #0f172a;
             color: #e2e8f0;
         }
@@ -370,12 +467,82 @@ def apply_custom_styling():
             border-color: #334155 !important;
         }
 
+        [data-testid="textInputRootElement"] input::placeholder,
+        [data-testid="numberInputRootElement"] input::placeholder,
+        [data-testid="dateInputRootElement"] input::placeholder {
+            color: #64748b !important;
+        }
+
         [data-testid="textInputRootElement"] input:focus,
         [data-testid="numberInputRootElement"] input:focus,
         [data-testid="selectRootElement"] select:focus,
         [data-testid="dateInputRootElement"] input:focus {
             border-color: #6366f1 !important;
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        }
+
+        /* Checkboxes & Radio Buttons */
+        [data-testid="stCheckbox"] label,
+        [data-testid="stRadio"] label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Selectbox */
+        [data-testid="stSelectbox"] > div > div {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stSelectbox"] input {
+            color: #e2e8f0 !important;
+        }
+
+        /* Textarea */
+        [data-testid="stTextArea"] textarea {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stTextArea"] textarea::placeholder {
+            color: #64748b !important;
+        }
+
+        [data-testid="stTextArea"] textarea:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        }
+
+        /* Input labels */
+        [data-testid="stTextInput"] label,
+        [data-testid="stNumberInput"] label,
+        [data-testid="stDateInput"] label,
+        [data-testid="stSelectbox"] label,
+        [data-testid="stCheckbox"] label,
+        [data-testid="stRadio"] label,
+        .stLabel > label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Expandable containers */
+        [data-testid="stExpander"] {
+            border-color: #334155;
+        }
+
+        [data-testid="stExpander"] button {
+            color: #e2e8f0 !important;
+        }
+
+        /* Code blocks */
+        [data-testid="stCodeBlock"] {
+            background-color: #1e293b !important;
+            border-color: #334155;
+        }
+
+        pre {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155;
         }
 
         /* Buttons */
@@ -506,6 +673,17 @@ def apply_custom_styling():
             background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
             border-left-color: #6366f1;
         }
+
+        /* Horizontal dividers */
+        [data-testid="stHorizontalBlock"] hr,
+        hr {
+            border-color: #334155 !important;
+        }
+
+        /* Spinners */
+        [data-testid="stSpinner"] {
+            color: #6366f1 !important;
+        }
     }
     </style>
     """, unsafe_allow_html=True)
@@ -514,9 +692,9 @@ def apply_custom_styling():
         st.markdown("""
         <style>
         /* ===== DARK MODE OVERRIDES ===== */
-        body, [data-testid="stAppViewContainer"] {
-            background-color: #0f172a;
-            color: #f1f5f9;
+        body, .stApp, [data-testid="stAppViewContainer"] {
+            background-color: #0f172a !important;
+            color: #f1f5f9 !important;
         }
 
         /* Headers in dark mode */
@@ -532,18 +710,90 @@ def apply_custom_styling():
             color: #cbd5e1 !important;
         }
 
+        p, .stMarkdown {
+            color: #e2e8f0 !important;
+        }
+
         /* Form containers */
         .form-container {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
             border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+
+        .form-section-title {
+            color: #f1f5f9 !important;
+            border-bottom-color: #334155 !important;
         }
 
         /* Input fields */
         [data-testid="stTextInput"] input,
         [data-testid="stNumberInput"] input,
-        [data-testid="stDateInput"] input {
+        [data-testid="stDateInput"] input,
+        [data-testid="stTextArea"] textarea {
             background-color: #1e293b !important;
             color: #f1f5f9 !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stTextInput"] input::placeholder,
+        [data-testid="stNumberInput"] input::placeholder,
+        [data-testid="stDateInput"] input::placeholder,
+        [data-testid="stTextArea"] textarea::placeholder {
+            color: #64748b !important;
+        }
+
+        [data-testid="stTextInput"] input:focus,
+        [data-testid="stNumberInput"] input:focus,
+        [data-testid="stDateInput"] input:focus,
+        [data-testid="stTextArea"] textarea:focus {
+            border-color: #6366f1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+        }
+
+        /* Selectbox */
+        [data-testid="stSelectbox"] > div > div {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stSelectbox"] input {
+            color: #f1f5f9 !important;
+        }
+
+        /* Checkboxes & Radio */
+        [data-testid="stCheckbox"] label,
+        [data-testid="stRadio"] label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Input labels */
+        [data-testid="stTextInput"] label,
+        [data-testid="stNumberInput"] label,
+        [data-testid="stDateInput"] label,
+        [data-testid="stSelectbox"] label,
+        .stLabel > label {
+            color: #e2e8f0 !important;
+        }
+
+        /* Expandable containers */
+        [data-testid="stExpander"] {
+            border-color: #334155 !important;
+        }
+
+        [data-testid="stExpander"] button {
+            color: #e2e8f0 !important;
+        }
+
+        /* Code blocks */
+        [data-testid="stCodeBlock"] {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+
+        pre {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
             border-color: #334155 !important;
         }
 
@@ -568,11 +818,17 @@ def apply_custom_styling():
 
         /* Metrics */
         [data-testid="metric-container"] {
-            background: #1e293b !important;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
         }
 
         [data-testid="metric-container"] > div > label {
             color: #94a3b8 !important;
+        }
+
+        [data-testid="metric-container"] > div > div {
+            color: #6366f1 !important;
         }
 
         /* Dataframes */
@@ -628,14 +884,36 @@ def apply_custom_styling():
             color: #cffafe !important;
         }
 
-        /* Section divider */
+        /* Buttons */
+        button[kind="secondary"] {
+            background: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
+        button[kind="secondary"]:hover {
+            background: #334155 !important;
+            border-color: #475569 !important;
+        }
+
+        /* Section dividers */
         .section-divider {
             background: linear-gradient(90deg, transparent, #334155, transparent) !important;
         }
 
-        /* Main text */
-        .stMarkdown p {
-            color: #e2e8f0 !important;
+        .sidebar-divider {
+            background: linear-gradient(90deg, transparent, #334155, transparent) !important;
+        }
+
+        /* Horizontal dividers */
+        [data-testid="stHorizontalBlock"] hr,
+        hr {
+            border-color: #334155 !important;
+        }
+
+        /* Spinners */
+        [data-testid="stSpinner"] {
+            color: #6366f1 !important;
         }
         </style>
         """, unsafe_allow_html=True)
@@ -749,11 +1027,14 @@ if "dark_mode" not in st.session_state:
 apply_custom_styling()
 
 # Header with dark mode toggle
-header_col1, header_col2 = st.columns([1, 0.15])
-with header_col1:
+col_title, col_toggle = st.columns([6, 1])
+with col_title:
     st.markdown("# Personal Tax Tracker")
-with header_col2:
-    if st.button("🌙" if not st.session_state.dark_mode else "☀️", help="Toggle dark mode"):
+with col_toggle:
+    # Spacer for alignment
+    st.write("")
+    # Dark mode toggle button with proper sizing
+    if st.button("🌙" if not st.session_state.dark_mode else "☀️", help="Toggle dark mode", key="dark_mode_btn", use_container_width=True):
         st.session_state.dark_mode = not st.session_state.dark_mode
         st.rerun()
 
